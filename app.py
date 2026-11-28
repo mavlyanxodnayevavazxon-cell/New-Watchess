@@ -2,17 +2,41 @@ import hashlib
 import hmac
 import json
 import os
+import threading
 import urllib.request
 from urllib.parse import parse_qsl
 from flask import Flask, jsonify, request, send_from_directory
+import telebot
+from telebot.types import ReplyKeyboardMarkup, KeyboardButton, WebAppInfo
 
-app = Flask(__name__)
-
-# Botingiz tokeni va buyurtmalar tushadigan sizning Telegram ID ingiz:
+# SHU 3 TA QATORNI TO'LDIRING:
 BOT_TOKEN = "9141247665:AAGFKsSradt-PDmC02GnHDbygjGu51xvnXk"
 ADMIN_CHAT_ID = "8218407629"
+WEB_APP_URL = "https://new-watchess.onrender.com"  # Render bergan ssilkani yozing
+
+app = Flask(__name__)
+bot = telebot.TeleBot(BOT_TOKEN)
 
 
+# --- TELEGRAM BOT QISMI (/start va tugma) ---
+@bot.message_handler(commands=["start"])
+def send_welcome(message):
+    markup = ReplyKeyboardMarkup(resize_keyboard=True)
+    web_app = WebAppInfo(url=WEB_APP_URL)
+    markup.add(KeyboardButton(text="⌚ Do'konni ochish", web_app=web_app))
+    bot.send_message(
+        message.chat.id,
+        "Assalomu alaykum! <b>New Watches</b> do'koniga xush kelibsiz.\n\nSoatlarni ko'rish va buyurtma berish uchun pastdagi tugmani bosing 👇",
+        parse_mode="HTML",
+        reply_markup=markup
+    )
+
+
+def run_bot():
+    bot.infinity_polling(skip_pending=True)
+
+
+# --- VEB-SAYT VA BUYURTMALAR QISMI ---
 def verify_telegram_init_data(init_data: str, bot_token: str) -> dict | None:
     if not init_data:
         return None
@@ -44,6 +68,11 @@ def tg_send_message(chat_id: str | int, text: str):
 @app.route("/")
 def home():
     return send_from_directory(".", "index.html")
+
+
+@app.route("/logo.png")
+def logo():
+    return send_from_directory(".", "logo.png")
 
 
 @app.route("/api/order", methods=["POST"])
@@ -95,6 +124,6 @@ def receive_order():
 
 
 if __name__ == "__main__":
+    threading.Thread(target=run_bot, daemon=True).start()
     port = int(os.environ.get("PORT", 5000))
-app.run(host="0.0.0.0", port=port)
-
+    app.run(host="0.0.0.0", port=port)
