@@ -80,10 +80,9 @@ def tg_send_message(chat_id: str | int, text: str):
 def home():
     return send_from_directory(".", "index.html")
 
-
-@app.route("/logo.png")
-def logo():
-    return send_from_directory(".", "logo.png")
+@app.route("/<path:filename>")
+def serve_static(filename):
+    return send_from_directory(".", filename)
 
 
 @app.route("/api/order", methods=["POST"])
