@@ -7,7 +7,8 @@ import urllib.request
 from urllib.parse import parse_qsl
 from flask import Flask, jsonify, request, send_from_directory
 import telebot
-from telebot.types import ReplyKeyboardMarkup, KeyboardButton, WebAppInfo
+from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo
+
 
 # SHU 3 TA QATORNI TO'LDIRING:
 BOT_TOKEN = "9141247665:AAGFKsSradt-PDmC02GnHDbygjGu51xvnXk"
@@ -17,26 +18,36 @@ WEB_APP_URL = "https://new-watchess.onrender.com"  # Render bergan ssilkani yozi
 app = Flask(__name__)
 bot = telebot.TeleBot(BOT_TOKEN)
 
-
-# --- TELEGRAM BOT QISMI (/start va tugma) ---
 @bot.message_handler(commands=["start"])
 def send_welcome(message):
-    markup = ReplyKeyboardMarkup(resize_keyboard=True)
+    markup = InlineKeyboardMarkup()
     web_app = WebAppInfo(url=WEB_APP_URL)
-    markup.add(KeyboardButton(text="⌚ Do'konni ochish", web_app=web_app))
+    markup.add(InlineKeyboardButton(text="⌚ Do'konni ochish", web_app=web_app))
+    
+    welcome_text = (
+        "Assalomu alaykum! <b>New Watches</b> rasmiy onlayn do'koniga xush kelibsiz! ⌚️✨\n\n"
+        "Bu yerda siz o'zingiz va yaqinlaringiz uchun eng so'nggi rusumdagi, sifatli va zamonaviy soatlarni hamyonbop narxlarda topishingiz mumkin.\n\n"
+        "<b>Nima uchun aynan bizni tanlashadi?</b>\n"
+        "• 💎 <b>Keng assortiment:</b> Klassik, sport va aqlli (smart) soatlarning eng sara modellari;\n"
+        "• 🛡️ <b>Yuqori sifat va kafolat:</b> Har bir soat jo'natilishidan oldin sinchiklab tekshiriladi;\n"
+        "• 🚚 <b>Tezkor yetkazib berish:</b> Toshkent shahri va O'zbekistonning barcha viloyatlariga qisqa muddatda yetkazib beramiz;\n"
+        "• 💳 <b>Qulay to'lov:</b> Naqd pul yoki karta orqali o'zingizga qulay usulda to'lov qilish imkoniyati.\n\n"
+        "Katalogni ko'rish, soatlarning xususiyatlari bilan tanishish va bir necha soniya ichida buyurtma berish uchun pastdagi <b>\"⌚ Do'konni ochish\"</b> tugmasini bosing 👇"
+    )
+    
     bot.send_message(
         message.chat.id,
-        "Assalomu alaykum! <b>New Watches</b> do'koniga xush kelibsiz.\n\nSoatlarni ko'rish va buyurtma berish uchun pastdagi tugmani bosing 👇",
+        welcome_text,
         parse_mode="HTML",
         reply_markup=markup
     )
+
 
 
 def run_bot():
     bot.infinity_polling(skip_pending=True)
 
 
-# --- VEB-SAYT VA BUYURTMALAR QISMI ---
 def verify_telegram_init_data(init_data: str, bot_token: str) -> dict | None:
     if not init_data:
         return None
