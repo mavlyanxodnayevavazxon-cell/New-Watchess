@@ -9,8 +9,8 @@ from flask import Flask, jsonify, request, send_from_directory
 app = Flask(__name__)
 
 # Botingiz tokeni va buyurtmalar tushadigan sizning Telegram ID ingiz:
-BOT_TOKEN = os.getenv("BOT_TOKEN", "BU_YERGA_BOT_TOKEN_QO'YING")
-ADMIN_CHAT_ID = os.getenv("ADMIN_CHAT_ID", "BU_YERGA_OZ_TELEGRAM_ID_INGIZNI_QO'YING")
+BOT_TOKEN = os.getenv("9141247665:AAGFKsSradt-PDmC02GnHDbygjGu51xvnXk")
+ADMIN_CHAT_ID = os.getenv(8218407629)
 
 
 def verify_telegram_init_data(init_data: str, bot_token: str) -> dict | None:
