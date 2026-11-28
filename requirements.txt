@@ -1,3 +1,2 @@
-aiogram
 Flask
-requests
+pyTelegramBotAPI
