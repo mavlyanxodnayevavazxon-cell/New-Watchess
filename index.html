@@ -745,9 +745,208 @@
       }
       .card:hover .card-img-wrap img { transform: scale(1.03); }
     }
+    /* ================= 2 SEKUNDLIK SOAT KIRISH SLAYDI ================= */
+    .nw-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(232, 207, 125, 0.14) 0%, rgba(11, 24, 54, 0.92) 42%, #030712 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow: hidden;
+      transition: transform 0.65s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.55s ease;
+    }
+
+    .nw-splash.hide {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .nw-watch-stage {
+      position: relative;
+      width: 230px;
+      height: 230px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 26px;
+    }
+
+    .nw-watch-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 20px 45px rgba(0, 0, 0, 0.85));
+    }
+
+    .nw-gear-cw {
+      transform-origin: 120px 120px;
+      animation: nwSpinCW 6s linear infinite;
+    }
+
+    .nw-gear-ccw {
+      transform-origin: 120px 120px;
+      animation: nwSpinCCW 4s linear infinite;
+    }
+
+    .nw-second-hand {
+      transform-origin: 120px 120px;
+      animation: nwSweep2s 2s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+    }
+
+    .nw-progress-ring {
+      transform: rotate(-90deg);
+      transform-origin: 120px 120px;
+      stroke-dasharray: 654;
+      stroke-dashoffset: 654;
+      animation: nwRingFill 2s linear forwards;
+    }
+
+    .nw-glare {
+      position: absolute;
+      inset: 18px;
+      border-radius: 50%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .nw-glare::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -80%;
+      width: 55%;
+      height: 180%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+      transform: rotate(28deg);
+      animation: nwCrystalGlare 1.6s ease-in-out 0.2s forwards;
+    }
+
+    .nw-splash-brand {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 5px;
+      background: linear-gradient(90deg, #b88b1e, #f7e4a3, #c59b27);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: nwFadeUp 0.6s ease 0.15s forwards;
+    }
+
+    .nw-splash-sub {
+      margin-top: 8px;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #9aa7bf;
+      text-align: center;
+      opacity: 0;
+      animation: nwFadeUp 0.6s ease 0.35s forwards;
+    }
+
+    .nw-splash-line {
+      width: 150px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      margin-top: 20px;
+      overflow: hidden;
+    }
+
+    .nw-splash-line > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #c59b27, #f5df96);
+      animation: nwBar2s 2s linear forwards;
+    }
+
+    @keyframes nwSpinCW { to { transform: rotate(360deg); } }
+    @keyframes nwSpinCCW { to { transform: rotate(-360deg); } }
+    @keyframes nwSweep2s { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes nwRingFill { to { stroke-dashoffset: 0; } }
+    @keyframes nwBar2s { to { width: 100%; } }
+    @keyframes nwCrystalGlare { to { left: 140%; } }
+    @keyframes nwFadeUp { to { opacity: 1; transform: translateY(0); } }
   </style>
 </head>
 <body>
+  <!-- 2 Sekundlik Soat Kirish Slaydi -->
+  <div class="nw-splash" id="nwSplash" onclick="closeSplash()">
+    <div class="nw-watch-stage">
+      <svg class="nw-watch-svg" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="nwGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f6e3a1"/>
+            <stop offset="50%" stop-color="#c59b27"/>
+            <stop offset="100%" stop-color="#8d6812"/>
+          </linearGradient>
+          <radialGradient id="nwDial" cx="45%" cy="38%" r="65%">
+            <stop offset="0%" stop-color="#142b5c"/>
+            <stop offset="100%" stop-color="#040a18"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Tashqi 2 sekundlik oltin progress halqasi -->
+        <circle cx="120" cy="120" r="104" fill="none" stroke="rgba(232,207,125,0.12)" stroke-width="3"/>
+        <circle class="nw-progress-ring" cx="120" cy="120" r="104" fill="none" stroke="url(#nwGold)" stroke-width="3.5" stroke-linecap="round"/>
+
+        <!-- Asosiy korpus va siferblat -->
+        <circle cx="120" cy="120" r="92" fill="url(#nwDial)" stroke="url(#nwGold)" stroke-width="2.5"/>
+        <circle cx="120" cy="120" r="82" fill="none" stroke="rgba(232,207,125,0.22)" stroke-width="1"/>
+
+        <!-- Aylanuvchi tashqi mexanik shesternya (Soat strelkasi bo'ylab) -->
+        <g class="nw-gear-cw" opacity="0.45">
+          <circle cx="120" cy="120" r="56" fill="none" stroke="#e8cf7d" stroke-width="1.4" stroke-dasharray="6 6"/>
+          <circle cx="120" cy="120" r="48" fill="none" stroke="#c59b27" stroke-width="1" stroke-dasharray="2 8"/>
+        </g>
+
+        <!-- Ichki Tourbillon shesternyasi (Teskari yo'nalishda) -->
+        <g class="nw-gear-ccw" opacity="0.72">
+          <circle cx="120" cy="120" r="32" fill="none" stroke="url(#nwGold)" stroke-width="2" stroke-dasharray="8 4"/>
+          <line x1="88" y1="120" x2="152" y2="120" stroke="#e8cf7d" stroke-width="1.2"/>
+          <line x1="120" y1="88" x2="120" y2="152" stroke="#e8cf7d" stroke-width="1.2"/>
+        </g>
+
+        <!-- 12 soat belgilari -->
+        <g stroke="#e8cf7d" stroke-linecap="round">
+          <line x1="120" y1="32" x2="120" y2="42" stroke-width="2.6"/>
+          <line x1="120" y1="198" x2="120" y2="208" stroke-width="2.6"/>
+          <line x1="32" y1="120" x2="42" y2="120" stroke-width="2.6"/>
+          <line x1="198" y1="120" x2="208" y2="120" stroke-width="2.6"/>
+          <line x1="164" y1="43" x2="160" y2="50" stroke-width="1.5"/>
+          <line x1="196" y1="76" x2="189" y2="80" stroke-width="1.5"/>
+          <line x1="196" y1="164" x2="189" y2="160" stroke-width="1.5"/>
+          <line x1="164" y1="197" x2="160" y2="190" stroke-width="1.5"/>
+          <line x1="76" y1="197" x2="80" y2="190" stroke-width="1.5"/>
+          <line x1="44" y1="164" x2="51" y2="160" stroke-width="1.5"/>
+          <line x1="44" y1="76" x2="51" y2="80" stroke-width="1.5"/>
+          <line x1="76" y1="43" x2="80" y2="50" stroke-width="1.5"/>
+        </g>
+
+        <!-- Statik soat va minut strelkalari (10:10 hashamatli holat) -->
+        <line x1="120" y1="120" x2="86" y2="96" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/>
+        <line x1="120" y1="120" x2="162" y2="84" stroke="#e8cf7d" stroke-width="2.8" stroke-linecap="round"/>
+
+        <!-- 2 sekundda 360° aylanuvchi sekund strelkasi -->
+        <g class="nw-second-hand">
+          <line x1="120" y1="136" x2="120" y2="44" stroke="#f6e3a1" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="120" cy="120" r="5" fill="url(#nwGold)" stroke="#040915" stroke-width="1.5"/>
+        </g>
+      </svg>
+      <div class="nw-glare"></div>
+    </div>
+
+    <div class="nw-splash-brand">NEW WATCHES</div>
+    <div class="nw-splash-sub">O'zbekiston • Premium Horology</div>
+    <div class="nw-splash-line"><span></span></div>
+  </div>
 
   <header class="header">
     <div class="header-inner">
@@ -1664,6 +1863,17 @@
     renderCategories();
     renderProducts();
     updateCartUI();
+
+    // 2 sekundlik kirish slaydini boshqarish
+    document.body.style.overflow = 'hidden';
+    function closeSplash() {
+      const splash = document.getElementById('nwSplash');
+      if (!splash || splash.classList.contains('hide')) return;
+      splash.classList.add('hide');
+      document.body.style.overflow = '';
+      setTimeout(() => { splash.style.display = 'none'; }, 700);
+    }
+    setTimeout(closeSplash, 2000);
   </script>
 </body>
 </html>
