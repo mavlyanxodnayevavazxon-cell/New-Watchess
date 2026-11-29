@@ -56,6 +56,7 @@
       -webkit-backdrop-filter: blur(20px);
       background: rgba(4, 9, 21, 0.88);
       border-bottom: 1px solid var(--border-gold);
+      padding-top: calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px));
     }
 
     .header-inner {
@@ -1098,6 +1099,22 @@
     if (tg) {
       tg.ready();
       tg.expand();
+
+      try {
+        if (typeof tg.requestFullscreen === 'function') {
+          tg.requestFullscreen();
+        }
+      } catch (e) {}
+
+      setTimeout(() => {
+        try {
+          tg.expand();
+          if (typeof tg.requestFullscreen === 'function' && !tg.isFullscreen) {
+            tg.requestFullscreen();
+          }
+        } catch (e) {}
+      }, 120);
+
       try {
         tg.setHeaderColor('#040915');
         tg.setBackgroundColor('#040915');
@@ -1105,8 +1122,14 @@
 
       const user = tg.initDataUnsafe?.user;
       if (user) {
-        document.getElementById('userGreeting').textContent = `Xush kelibsiz, ${user.first_name}`;
-        document.getElementById('custName').value = [user.first_name, user.last_name].filter(Boolean).join(' ');
+        const fname = (user.first_name || '').trim();
+        if (fname && fname !== '.' && fname.length > 1) {
+          document.getElementById('userGreeting').textContent = `Xush kelibsiz, ${fname}`;
+        }
+        const fullName = [user.first_name, user.last_name].filter(Boolean).join(' ').trim();
+        if (fullName && fullName !== '.') {
+          document.getElementById('custName').value = fullName;
+        }
       }
     }
 
