@@ -964,6 +964,10 @@
         <div class="desktop-trust">
           O'zbekiston bo'ylab yetkazish • <strong>12 oy kafolat</strong>
         </div>
+        <div class="lang-switch" role="group" aria-label="Til">
+          <button class="lang-btn active" id="langUz" onclick="setLang('uz')">UZ</button>
+          <button class="lang-btn" id="langRu" onclick="setLang('ru')">RU</button>
+        </div>
         <button class="cart-icon-btn" onclick="openCart()" aria-label="Savat">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M6 6h15l-1.5 9h-12z"></path>
@@ -1565,31 +1569,288 @@
         ]
       }
     ];
+    const CATEGORY_LIST = [
+      { key: "Barchasi", uz: "Barchasi", ru: "Все" },
+      { key: "G-Shock", uz: "G-Shock", ru: "G-Shock" },
+      { key: "Mexanik", uz: "Mexanik", ru: "Механика" },
+      { key: "Klassik", uz: "Klassik", ru: "Классика" },
+      { key: "Xronograf", uz: "Xronograf", ru: "Хронограф" },
+      { key: "Ayollar", uz: "Ayollar", ru: "Женские" }
+    ];
 
-    const CATEGORIES = ["Barchasi", "G-Shock", "Mexanik", "Klassik", "Xronograf", "Ayollar"];
+    const I18N = {
+      uz: {
+        greetingDefault: "O'zbekiston bo'ylab rasmiy yetkazish",
+        greetingUser: "Xush kelibsiz",
+        desktopTrust: `O'zbekiston bo'ylab yetkazish • <strong>12 oy kafolat</strong>`,
+        cartBtn: "Savat",
+        heroTag: "PREMIUM KOLLEKSIYA • 2026",
+        heroTitle: "Vaqtning Haqiqiy Hashamati va Aniqligi",
+        heroDesc: "O'zbekistonning barcha viloyatlariga tez va kafolatlangan yetkazib berish. Har bir soat maxsus sovg'a qutisi va sifat sertifikati bilan topshiriladi.",
+        heroStats: [`<i>◆</i> 12 oylik rasmiy kafolat`, `<i>◆</i> 1–2 kunda yetkazib berish`, `<i>◆</i> Naqd, Click va Payme`],
+        asideTitle: "Xizmat Standarti",
+        asideRows: [["Yetkazish hududi","14 ta viloyat"],["Tekshiruv","Qo'lga olganda ko'rish"],["Qadoqlash","Premium quti"],["Buyurtma","Telegram Bot orqali"]],
+        searchPh: "Brend yoki model nomini qidiring...",
+        notFound: "So‘rovingiz bo‘yicha soat topilmadi.",
+        currency: "so'm",
+        more: "Batafsil →",
+        detailHeader: "MAHSULOT TAFSILOTI",
+        descTitle: "Tavsif (Opisaniya)",
+        colorTitle: "Rang / Variant",
+        addCart: "Savatga qo'shish",
+        addedToast: "savatga qo'shildi",
+        navCat: "Kategoriya",
+        navContact: "Aloqa",
+        barSelected: "ta soat tanlandi",
+        openCartBtn: "Savatni ochish",
+        cartHeader: "SAVATINGIZ",
+        cartEmpty: "Savatingiz hozircha bo‘sh.<br/>Yoqqan soatingiz ustiga bosib tanlang.",
+        totalLabel: "Jami to'lov summasi:",
+        lblName: "Ism va familiyangiz *", phName: "Masalan: Sardorbek Karimov",
+        lblPhone: "Telefon raqamingiz *",
+        lblRegion: "Viloyat / Shahar (O'zbekiston bo'ylab) *",
+        lblAddr: "Manzil / Mo'ljal", phAddr: "Tuman, ko'cha yoki mo'ljal...",
+        lblPay: "To'lov turi",
+        payOpts: ["Naqd (Yetkazib berilganda)", "Click / Payme", "Karta orqali o'tkazma"],
+        submitBtn: "Buyurtmani tasdiqlash va botga yuborish",
+        sending: "Yuborilmoqda...",
+        errForm: "Iltimos, ism va telefon raqamni kiriting!",
+        okOrder: "Buyurtmangiz qabul qilindi!",
+        errBot: "Buyurtma yuborilishi uchun Telegram bot ichidan oching.",
+        cTag: "RASMIY ALOQA VA SAHIFALAR",
+        cTitle: "Biz Bilan Bog'laning",
+        cDesc: "Har qanday savol, ulgurji hamkorlik yoki tezkor buyurtma uchun quyidagi rasmiy ilovalar orqali to'g'ridan-to'g'ri sahifamizga o'ting.",
+        cInstaSub: "Instagram ilovasida ochish",
+        cTgSub: "Telegramda yozish / kanalga o'tish",
+        cUzumTitle: "New Watches Do'koni",
+        cUzumSub: "Uzum Market ilovasida ko'rish",
+        cPhoneLbl: "Telefon",
+        cPhoneSub: "Qo'ng'iroq qilish uchun bosing",
+        cHours: [["Ish vaqti","Har kuni, 09:00 – 22:00"],["Yetkazib berish","O'zbekiston bo'ylab (1–2 kun)"],["Kafolat","Barcha soatlarga rasmiy kafolat"]]
+      },
+      ru: {
+        greetingDefault: "Официальная доставка по Узбекистану",
+        greetingUser: "Добро пожаловать",
+        desktopTrust: `Доставка по Узбекистану • <strong>Гарантия 12 мес.</strong>`,
+        cartBtn: "Корзина",
+        heroTag: "ПРЕМИУМ КОЛЛЕКЦИЯ • 2026",
+        heroTitle: "Истинная Роскошь и Точность Времени",
+        heroDesc: "Быстрая и надёжная доставка по всем регионам Узбекистана. Каждые часы доставляются в фирменной подарочной коробке с гарантией качества.",
+        heroStats: [`<i>◆</i> Официальная гарантия 12 мес.`, `<i>◆</i> Доставка за 1–2 дня`, `<i>◆</i> Наличные, Click и Payme`],
+        asideTitle: "Стандарт Сервиса",
+        asideRows: [["Зона доставки","14 регионов"],["Проверка","Осмотр при получении"],["Упаковка","Премиум коробка"],["Заказ","Через Telegram-бот"]],
+        searchPh: "Поиск по бренду или модели...",
+        notFound: "По вашему запросу часы не найдены.",
+        currency: "сум",
+        more: "Подробнее →",
+        detailHeader: "ОПИСАНИЕ ТОВАРА",
+        descTitle: "Описание",
+        colorTitle: "Цвет / Вариант",
+        addCart: "Добавить в корзину",
+        addedToast: "добавлены в корзину",
+        navCat: "Категория",
+        navContact: "Контакты",
+        barSelected: "шт. выбрано",
+        openCartBtn: "Открыть корзину",
+        cartHeader: "ВАША КОРЗИНА",
+        cartEmpty: "Ваша корзина пока пуста.<br/>Нажмите на понравившиеся часы для выбора.",
+        totalLabel: "Итого к оплате:",
+        lblName: "Имя и фамилия *", phName: "Например: Сардорбек Каримов",
+        lblPhone: "Номер телефона *",
+        lblRegion: "Область / Город (по Узбекистану) *",
+        lblAddr: "Адрес / Ориентир", phAddr: "Район, улица или ориентир...",
+        lblPay: "Способ оплаты",
+        payOpts: ["Наличными (при получении)", "Click / Payme", "Перевод на карту"],
+        submitBtn: "Подтвердить и отправить заказ в бот",
+        sending: "Отправка...",
+        errForm: "Пожалуйста, введите имя и номер телефона!",
+        okOrder: "Ваш заказ принят!",
+        errBot: "Откройте магазин внутри Telegram-бота для отправки заказа.",
+        cTag: "ОФИЦИАЛЬНЫЕ КОНТАКТЫ",
+        cTitle: "Свяжитесь с Нами",
+        cDesc: "По любым вопросам, оптовому сотрудничеству или быстрому заказу переходите напрямую в наши официальные приложения ниже.",
+        cInstaSub: "Открыть в приложении Instagram",
+        cTgSub: "Написать в Telegram / перейти в канал",
+        cUzumTitle: "Магазин New Watches",
+        cUzumSub: "Открыть в приложении Uzum Market",
+        cPhoneLbl: "Телефон",
+        cPhoneSub: "Нажмите, чтобы позвонить",
+        cHours: [["Режим работы","Ежедневно, 09:00 – 22:00"],["Доставка","По всему Узбекистану (1–2 дня)"],["Гарантия","Официальная гарантия на все часы"]]
+      }
+    };
+
+    const RU_PRODUCTS = {
+      101: {
+        badge: "100% КАЧЕСТВО",
+        description: "Прочный пластиковый корпус и качественный каучуковый ремешок. Яркая LED-подсветка для чёткой видимости в темноте, прочная задняя крышка для защиты от повреждений, будильник, календарь и секундомер. Водонепроницаемость до 20 метров.",
+        specs: { "Корпус и ремешок": "Пластик / Каучук", "Влагозащита": "До 20 метров (WR 20BAR)", "Подсветка": "Яркая LED-подсветка", "Функции": "Будильник, Календарь, Секундомер" },
+        colors: ["Чёрный / Жёлтый"]
+      },
+      102: {
+        badge: "ХИТ ПРОДАЖ",
+        description: "Стильный восьмигранный матово-чёрный корпус и удобный каучуковый ремешок. Отлично подходит для спорта и повседневной носки. Яркая LED-подсветка, прочная задняя крышка, секундомер, календарь и будильник. Водонепроницаемость до 20 метров.",
+        specs: { "Корпус и ремешок": "Прочный корпус / Каучук", "Влагозащита": "До 20 метров", "Подсветка": "Яркая LED-подсветка", "Функции": "Секундомер, Календарь, Будильник" },
+        colors: ["Полностью чёрный"]
+      },
+      103: {
+        badge: "ЭКСТРИМ",
+        description: "Созданы для экстремальных условий и активного спорта. Прочный корпус из качественного полимера, прочная нижняя крышка и яркая синяя LED-подсветка. Водонепроницаемость до 20 метров, будильник, секундомер и календарь.",
+        specs: { "Материал": "Качественный полимер", "Влагозащита": "До 20 метров", "Подсветка": "Яркая LED-подсветка", "Функции": "Будильник, Секундомер, Календарь" },
+        colors: ["Чёрный / Спорт"]
+      },
+      104: {
+        badge: "30 МЕТРОВ",
+        description: "Ударопрочный металлический корпус из цинкового сплава и ударопрочное акриловое стекло, устойчивое к давлению и перепадам температур. Глубина погружения в воду до 30 метров. Яркая LED-подсветка, дни недели, секундомер и будильник.",
+        specs: { "Корпус": "Металлический (цинковый сплав)", "Стекло": "Ударопрочное акриловое", "Влагозащита": "До 30 метров", "Функции": "Дни недели, Секундомер, Будильник" },
+        colors: ["Графит Металл"]
+      },
+      1: {
+        badge: "VIP ХИТ",
+        description: "Легендарный восьмигранный корпус, тёмно-синий циферблат и золотистая отделка. Идеально подходит под деловой костюм и премиальный стиль.",
+        specs: { "Механизм": "Автоматическая механика", "Стекло": "Сапфировое", "Влагозащита": "5 ATM (50 метров)", "Гарантия": "12 мес. официально" },
+        colors: ["Тёмно-синий / Золото", "Тёмно-синий / Сталь"]
+      },
+      2: {
+        badge: "НОВИНКА",
+        description: "Корпус из нержавеющей стали 316L, светящиеся в темноте стрелки Lume и индикатор даты.",
+        specs: { "Механизм": "Японский автомат", "Стекло": "Минеральное + Сапфир", "Влагозащита": "10 ATM", "Гарантия": "12 мес." },
+        colors: ["Королевский синий", "Чёрный / Золото"]
+      },
+      3: {
+        badge: "-15%",
+        description: "Три рабочих циферблата хронографа, функция секундомера и стальной браслет.",
+        specs: { "Механизм": "Швейцарский кварц", "Стекло": "Сапфировое", "Влагозащита": "10 ATM", "Гарантия": "12 мес." },
+        colors: ["Тёмно-синий", "Серебро / Синий"]
+      },
+      5: {
+        badge: "ПОДАРОК",
+        description: "Изящная модель для женщин с утончённым вкусом. Поставляется в фирменной подарочной коробке.",
+        specs: { "Механизм": "Точный кварц", "Диаметр": "32 мм", "Влагозащита": "3 ATM", "Гарантия": "12 мес." },
+        colors: ["Розовое золото", "Серебро / Синий"]
+      }
+    };
+
+    let currentLang = localStorage.getItem('new_watches_lang') || 'uz';
     let activeCategory = "Barchasi";
     let cart = JSON.parse(localStorage.getItem('new_watches_cart') || '[]');
     let currentProduct = null;
     let currentSlideIdx = 0;
     let selectedColor = "";
 
-    const formatUZS = (n) => Number(n).toLocaleString('ru-RU').replace(/,/g, ' ') + " so'm";
+    const t = () => I18N[currentLang];
+    const formatUZS = (n) => Number(n).toLocaleString('ru-RU').replace(/,/g, ' ') + " " + t().currency;
+
+    function getLocProduct(p) {
+      if (currentLang === 'ru' && RU_PRODUCTS[p.id]) {
+        return { ...p, ...RU_PRODUCTS[p.id] };
+      }
+      return p;
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('new_watches_lang', lang);
+      if (tg?.HapticFeedback) tg.HapticFeedback.selectionChanged();
+
+      document.getElementById('langUz').classList.toggle('active', lang === 'uz');
+      document.getElementById('langRu').classList.toggle('active', lang === 'ru');
+      applyLanguage();
+    }
+
+    function applyLanguage() {
+      const L = t();
+      const user = tg?.initDataUnsafe?.user;
+      const fname = (user?.first_name || '').trim();
+      document.getElementById('userGreeting').textContent = (fname && fname !== '.' && fname.length > 1)
+        ? `${L.greetingUser}, ${fname}` : L.greetingDefault;
+
+      document.querySelector('.desktop-trust').innerHTML = L.desktopTrust;
+      document.querySelector('.cart-btn-label').textContent = L.cartBtn;
+
+      document.querySelector('.hero .hero-tag').textContent = L.heroTag;
+      document.querySelector('.hero h1').textContent = L.heroTitle;
+      document.querySelector('.hero p').textContent = L.heroDesc;
+      const stats = document.querySelectorAll('.hero-stats span');
+      L.heroStats.forEach((html, i) => { if (stats[i]) stats[i].innerHTML = html; });
+
+      document.querySelector('.hero-aside-title').textContent = L.asideTitle;
+      document.querySelectorAll('.hero-aside-row').forEach((row, i) => {
+        if (L.asideRows[i]) {
+          row.querySelector('span').textContent = L.asideRows[i][0];
+          row.querySelector('strong').textContent = L.asideRows[i][1];
+        }
+      });
+
+      document.getElementById('searchInput').placeholder = L.searchPh;
+
+      document.querySelector('#viewContact .hero-tag').textContent = L.cTag;
+      document.querySelector('#viewContact h2').textContent = L.cTitle;
+      document.querySelector('#viewContact .contact-hero p').textContent = L.cDesc;
+      const cCards = document.querySelectorAll('#viewContact .contact-card');
+      if (cCards[0]) cCards[0].querySelector('.contact-sub').textContent = L.cInstaSub;
+      if (cCards[1]) cCards[1].querySelector('.contact-sub').textContent = L.cTgSub;
+      if (cCards[2]) {
+        cCards[2].querySelector('.contact-name').textContent = L.cUzumTitle;
+        cCards[2].querySelector('.contact-sub').textContent = L.cUzumSub;
+      }
+      if (cCards[3]) {
+        cCards[3].querySelector('.contact-label').textContent = L.cPhoneLbl;
+        cCards[3].querySelector('.contact-sub').textContent = L.cPhoneSub;
+      }
+      document.querySelectorAll('#viewContact .contact-hours-item').forEach((row, i) => {
+        if (L.cHours[i]) {
+          row.querySelector('span').textContent = L.cHours[i][0];
+          row.querySelector('strong').textContent = L.cHours[i][1];
+        }
+      });
+
+      document.getElementById('tabCatalog').lastChild.textContent = " " + L.navCat;
+      document.getElementById('tabContact').lastChild.textContent = " " + L.navContact;
+      document.querySelector('#bottomBar .btn-gold').childNodes[0].textContent = L.openCartBtn + " ";
+
+      document.querySelector('#productModal .sheet-head span').textContent = L.detailHeader;
+      const dTitles = document.querySelectorAll('#productModal .desc-title');
+      if (dTitles[0]) dTitles[0].textContent = L.descTitle;
+      if (dTitles[1]) dTitles[1].textContent = L.colorTitle;
+      document.getElementById('addToCartBtn').lastChild.textContent = " " + L.addCart;
+
+      document.querySelector('#cartModal .sheet-head span').textContent = L.cartHeader;
+      document.querySelector('#checkoutSection .desc-box span:first-child').textContent = L.totalLabel;
+      const labels = document.querySelectorAll('#checkoutSection .form-group label');
+      if (labels[0]) labels[0].textContent = L.lblName;
+      if (labels[1]) labels[1].textContent = L.lblPhone;
+      if (labels[2]) labels[2].textContent = L.lblRegion;
+      if (labels[3]) labels[3].textContent = L.lblAddr;
+      if (labels[4]) labels[4].textContent = L.lblPay;
+      document.getElementById('custName').placeholder = L.phName;
+      document.getElementById('custAddress').placeholder = L.phAddr;
+      const paySel = document.getElementById('custPayment');
+      const curPayIdx = paySel.selectedIndex >= 0 ? paySel.selectedIndex : 0;
+      paySel.innerHTML = L.payOpts.map(o => `<option value="${o}">${o}</option>`).join('');
+      paySel.selectedIndex = curPayIdx;
+      document.getElementById('submitOrderBtn').textContent = L.submitBtn;
+
+      renderCategories();
+      renderProducts();
+      updateCartUI();
+      if (document.getElementById('cartModal').classList.contains('open')) renderCartItems();
+    }
 
     function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2300);
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2300);
     }
 
     function renderCategories() {
-      document.getElementById('categoryBar').innerHTML = CATEGORIES.map(cat => `
-        <button class="cat-btn ${cat === activeCategory ? 'active' : ''}" onclick="setCategory('${cat}')">${cat}</button>
+      document.getElementById('categoryBar').innerHTML = CATEGORY_LIST.map(c => `
+        <button class="cat-btn ${c.key === activeCategory ? 'active' : ''}" onclick="setCategory('${c.key}')">${c[currentLang]}</button>
       `).join('');
     }
 
-    function setCategory(cat) {
-      activeCategory = cat;
+    function setCategory(catKey) {
+      activeCategory = catKey;
       renderCategories();
       renderProducts();
     }
@@ -1617,40 +1878,37 @@
 
       const grid = document.getElementById('productGrid');
       if (!filtered.length) {
-        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">So‘rovingiz bo‘yicha soat topilmadi.</div>`;
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">${t().notFound}</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map(p => `
-        <article class="card" onclick="openProduct(${p.id})">
-          <div class="card-img-wrap">
-            ${p.badge ? `<span class="badge-pill">${p.badge}</span>` : ''}
-            <img
-              class="${p.isPhotoCard ? 'cover-photo' : 'contain-photo'}"
-              src="${p.images[0]}"
-              alt="${p.name}"
-              loading="lazy"
-              onerror="imgFallback(this, '${p.fallbackImg || ''}')"
-            />
-          </div>
-          <div class="card-body">
-            <div class="card-brand">${p.brand}</div>
-            <div class="card-title">${p.name}</div>
-            <div class="card-footer">
-              <div>
-                ${p.oldPrice ? `<span class="price-old">${formatUZS(p.oldPrice)}</span>` : ''}
-                <span class="price-now">${formatUZS(p.price)}</span>
-              </div>
-              <span class="tap-more">Batafsil →</span>
+      grid.innerHTML = filtered.map(raw => {
+        const p = getLocProduct(raw);
+        return `
+          <article class="card" onclick="openProduct(${p.id})">
+            <div class="card-img-wrap">
+              ${p.badge ? `<span class="badge-pill">${p.badge}</span>` : ''}
+              <img class="${p.isPhotoCard ? 'cover-photo' : 'contain-photo'}" src="${p.images[0]}" alt="${p.name}" loading="lazy" onerror="imgFallback(this, '${p.fallbackImg || ''}')" />
             </div>
-          </div>
-        </article>
-      `).join('');
+            <div class="card-body">
+              <div class="card-brand">${p.brand}</div>
+              <div class="card-title">${p.name}</div>
+              <div class="card-footer">
+                <div>
+                  ${p.oldPrice ? `<span class="price-old">${formatUZS(p.oldPrice)}</span>` : ''}
+                  <span class="price-now">${formatUZS(p.price)}</span>
+                </div>
+                <span class="tap-more">${t().more}</span>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
     }
 
     function openProduct(id) {
-      currentProduct = PRODUCTS.find(p => p.id === id);
-      if (!currentProduct) return;
+      const raw = PRODUCTS.find(p => p.id === id);
+      if (!raw) return;
+      currentProduct = getLocProduct(raw);
       currentSlideIdx = 0;
       selectedColor = currentProduct.colors[0] || "Standart";
 
@@ -1663,10 +1921,7 @@
       document.getElementById('detailDesc').textContent = currentProduct.description;
 
       document.getElementById('detailSpecs').innerHTML = Object.entries(currentProduct.specs).map(([k, v]) => `
-        <div class="spec-item">
-          <div class="spec-label">${k}</div>
-          <div class="spec-val">${v}</div>
-        </div>
+        <div class="spec-item"><div class="spec-label">${k}</div><div class="spec-val">${v}</div></div>
       `).join('');
 
       renderColorChips();
@@ -1688,11 +1943,7 @@
       `).join('');
     }
 
-    function setSlide(i) {
-      currentSlideIdx = i;
-      renderGallery();
-    }
-
+    function setSlide(i) { currentSlideIdx = i; renderGallery(); }
     function changeSlide(dir) {
       const len = currentProduct.images.length;
       currentSlideIdx = (currentSlideIdx + dir + len) % len;
@@ -1704,34 +1955,24 @@
         <button class="color-chip ${c === selectedColor ? 'active' : ''}" onclick="selectColor('${c.replace(/'/g, "\\'")}')">${c}</button>
       `).join('');
     }
-
-    function selectColor(c) {
-      selectedColor = c;
-      renderColorChips();
-    }
+    function selectColor(c) { selectedColor = c; renderColorChips(); }
 
     function addCurrentToCart() {
       if (!currentProduct) return;
       if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
 
       const existing = cart.find(item => item.id === currentProduct.id && item.color === selectedColor);
-      if (existing) {
-        existing.qty += 1;
-      } else {
+      if (existing) existing.qty += 1;
+      else {
         cart.push({
-          id: currentProduct.id,
-          brand: currentProduct.brand,
-          name: currentProduct.name,
-          price: currentProduct.price,
-          color: selectedColor,
-          image: currentProduct.images[0],
-          fallbackImg: currentProduct.fallbackImg || '',
-          qty: 1
+          id: currentProduct.id, brand: currentProduct.brand, name: currentProduct.name,
+          price: currentProduct.price, color: selectedColor, image: currentProduct.images[0],
+          fallbackImg: currentProduct.fallbackImg || '', qty: 1
         });
       }
       saveCart();
       closeModal('productModal');
-      showToast(`"${currentProduct.name}" savatga qo'shildi`);
+      showToast(`"${currentProduct.name}" ${t().addedToast}`);
     }
 
     function saveCart() {
@@ -1744,7 +1985,7 @@
       const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
 
       document.getElementById('headerCartCount').textContent = count;
-      document.getElementById('barItemsText').textContent = `${count} ta soat tanlandi`;
+      document.getElementById('barItemsText').textContent = `${count} ${t().barSelected}`;
       document.getElementById('barTotalText').textContent = formatUZS(total);
       document.getElementById('checkoutTotal').textContent = formatUZS(total);
 
@@ -1753,21 +1994,16 @@
       else bar.classList.remove('visible');
     }
 
-    function openCart() {
-      renderCartItems();
-      document.getElementById('cartModal').classList.add('open');
-    }
+    function openCart() { renderCartItems(); document.getElementById('cartModal').classList.add('open'); }
 
     function renderCartItems() {
       const box = document.getElementById('cartItemsContainer');
       const checkout = document.getElementById('checkoutSection');
-
       if (!cart.length) {
-        box.innerHTML = `<div class="empty-state">Savatingiz hozircha bo‘sh.<br/>Yoqqan soatingiz ustiga bosib tanlang.</div>`;
+        box.innerHTML = `<div class="empty-state">${t().cartEmpty}</div>`;
         checkout.style.display = 'none';
         return;
       }
-
       checkout.style.display = 'block';
       box.innerHTML = cart.map((item, idx) => `
         <div class="cart-item">
@@ -1794,13 +2030,8 @@
       renderCartItems();
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-
-    function closeIfBackdrop(e, id) {
-      if (e.target.id === id) closeModal(id);
-    }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function closeIfBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
 
     async function submitOrder() {
       const name = document.getElementById('custName').value.trim();
@@ -1809,14 +2040,12 @@
       const address = document.getElementById('custAddress').value.trim();
       const payment = document.getElementById('custPayment').value;
 
-      if (!name || phone.length < 7) {
-        showToast("Iltimos, ism va telefon raqamni kiriting!");
-        return;
-      }
+      if (!name || phone.length < 7) { showToast(t().errForm); return; }
 
       const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
       const orderPayload = {
         store: "New Watches",
+        lang: currentLang,
         customer: { name, phone, region, address, payment },
         items: cart.map(i => ({ id: i.id, brand: i.brand, name: i.name, color: i.color, qty: i.qty, price: i.price })),
         total,
@@ -1825,7 +2054,7 @@
 
       const btn = document.getElementById('submitOrderBtn');
       btn.disabled = true;
-      btn.textContent = "Yuborilmoqda...";
+      btn.textContent = t().sending;
 
       try {
         const res = await fetch('/api/order', {
@@ -1837,14 +2066,14 @@
           cart = [];
           saveCart();
           closeModal('cartModal');
-          showToast("Buyurtmangiz qabul qilindi!");
+          showToast(t().okOrder);
           if (tg) setTimeout(() => tg.close(), 1200);
           return;
         }
       } catch (e) {
       } finally {
         btn.disabled = false;
-        btn.textContent = "Buyurtmani tasdiqlash va botga yuborish";
+        btn.textContent = t().submitBtn;
       }
 
       if (tg && typeof tg.sendData === 'function') {
@@ -1852,13 +2081,11 @@
         cart = [];
         saveCart();
       } else {
-        showToast("Buyurtma yuborilishi uchun Telegram bot ichidan oching.");
+        showToast(t().errBot);
       }
     }
 
-    renderCategories();
-    renderProducts();
-    updateCartUI();
+    setLang(currentLang);
 
     // 2 sekundlik kirish slaydini boshqarish
     document.body.style.overflow = 'hidden';
